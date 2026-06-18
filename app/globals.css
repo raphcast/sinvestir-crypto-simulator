@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-navy-950 text-ink font-sans antialiased;
+    /* Dégradé bleu marine très sombre, plus clair vers le haut. */
+    background-image: radial-gradient(
+        120% 80% at 50% -10%,
+        rgba(55, 138, 221, 0.12) 0%,
+        rgba(7, 11, 22, 0) 55%
+      ),
+      linear-gradient(180deg, #0a1020 0%, #070b16 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Champs date : icône lisible sur fond sombre. */
+  input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Petits traits décoratifs de part et d'autre du titre. */
+  .title-rule {
+    @apply h-px w-10 bg-gold/60;
+  }
+}
